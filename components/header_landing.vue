@@ -37,14 +37,15 @@
 
         <NuxtLink
           :to="item.link"
+          :external="item.external"
           :class="[
-            'py-1 transition-all duration-200',
+            'inline-flex items-center gap-1.5 py-1 transition-all duration-200',
             $route.path === item.link
               ? 'text-[#FFBE00] font-semibold border-b-2 border-[#FFBE00]'
               : 'hover:text-[#FFBE00]'
           ]"
         >
-          {{ item.name }}
+          <i v-if="item.icon" :class="['ti', item.icon]"></i>{{ item.name }}
         </NuxtLink>
       </li>
       <li class="box">
@@ -72,12 +73,13 @@
         >
           <NuxtLink
             :to="item.link"
+            :external="item.external"
             :class="[
-              'block py-3 border-b border-white/10',
+              'flex items-center gap-2 py-3 border-b border-white/10',
               $route.path === item.link ? 'text-[#FFBE00]' : ''
             ]"
           >
-            {{ item.name }}
+            <i v-if="item.icon" :class="['ti', item.icon]"></i>{{ item.name }}
           </NuxtLink>
         </li>
         <li class="box mt-4">
@@ -102,6 +104,8 @@ const menuItems = [
   { name: "Accueil", link: "/home", },
   { name: "Le Festival", link: "/festival",},
   { name: "Ouidah", link: "/ouidah",  },
+  // Page statique dans public/carte/ : lien classique (external), hors du routeur Nuxt
+  { name: "Carte 3D", link: "/carte/", icon: "ti-map-2", external: true },
   // { name: "Galerie", link: "/",  },
   // { name: "Contact", link: "/", }
 ]
