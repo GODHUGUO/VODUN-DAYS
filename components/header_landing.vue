@@ -37,7 +37,6 @@
 
         <NuxtLink
           :to="item.link"
-          :external="item.external"
           :class="[
             'inline-flex items-center gap-1.5 py-1 transition-all duration-200',
             $route.path === item.link
@@ -48,12 +47,14 @@
           <i v-if="item.icon" :class="['ti', item.icon]"></i>{{ item.name }}
         </NuxtLink>
       </li>
+      <!-- Page statique dans public/carte/ : lien classique (external), hors du routeur Nuxt -->
       <li class="box">
         <NuxtLink
-          to="/ouidah#infos"
+          to="/carte/"
+          external
           class="inline-flex items-center gap-2 bg-[#DD193A] hover:bg-white hover:text-[#DD193A] px-5 py-2 rounded-full font-semibold transition-colors"
         >
-          <i class="ti ti-map-pin"></i> Infos pratiques
+          <i class="ti ti-map-2"></i> Carte 3D
         </NuxtLink>
       </li>
     </ul>
@@ -73,7 +74,6 @@
         >
           <NuxtLink
             :to="item.link"
-            :external="item.external"
             :class="[
               'flex items-center gap-2 py-3 border-b border-white/10',
               $route.path === item.link ? 'text-[#FFBE00]' : ''
@@ -84,10 +84,11 @@
         </li>
         <li class="box mt-4">
           <NuxtLink
-            to="/ouidah#infos"
+            to="/carte/"
+            external
             class="flex items-center justify-center gap-2 bg-[#DD193A] px-5 py-3 rounded-full font-semibold"
           >
-            <i class="ti ti-map-pin"></i> Infos pratiques
+            <i class="ti ti-map-2"></i> Carte 3D
           </NuxtLink>
         </li>
       </ul>
@@ -104,8 +105,7 @@ const menuItems = [
   { name: "Accueil", link: "/home", },
   { name: "Le Festival", link: "/festival",},
   { name: "Ouidah", link: "/ouidah",  },
-  // Page statique dans public/carte/ : lien classique (external), hors du routeur Nuxt
-  { name: "Carte 3D", link: "/carte/", icon: "ti-map-2", external: true },
+  { name: "Infos pratiques", link: "/ouidah#infos", },
   // { name: "Galerie", link: "/",  },
   // { name: "Contact", link: "/", }
 ]
